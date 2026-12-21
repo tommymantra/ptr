@@ -1,0 +1,26 @@
+{% extends "ptr/layout.html" %}
+{% load static %}
+
+{% block body %}
+    <div class="main">
+
+        <!-- ptr illustrations -->
+        <img src="{% static 'ptr/images/productive_man.png' %}" alt="productive man" class="productive-man">
+        <img src="{% static 'ptr/images/tempted_man.png' %}" alt="tempted man" class="tempted-man">
+
+        <h2 class="welcome-heading">Welcome</h2>
+        <p class="welcome-text">
+            Welcome to the <span class="emphasize">PTR</span> app, which stands for
+            <span class="emphasize">P</span>roductivity-<span class="emphasize">T</span>emptation
+            <span class="emphasize">R</span>atio.
+            This app is designed to track your productivity (or lack thereof)
+            with a focus on cultivating self-awareness and personal growth.
+            In a world of social media scrolling, instant gratification, and endless distractions,
+            tracking how you manage your time or what kind of stimuli you are frequently exposed to
+            can provide greater insight into your habits and daily life.
+            To begin tracking your PTR, click <a class="link" href="{% url 'register' %}"><i>Register</i></a>
+            to create an account, or <a class="link" href="{% url 'login' %}"><i>Login</i></a> to continue your journey.
+            Good luck.
+        </p>
+    </div>
+{% endblock %}

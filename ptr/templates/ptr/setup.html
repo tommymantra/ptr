@@ -1,0 +1,39 @@
+{% extends "ptr/layout.html" %}
+
+{% block body %}
+
+    <!-- Setup form -->
+    <h2 class="profile-heading">Setup</h2>
+    <div class="setup-container">
+        <!-- send form data to 'setup' url upon submission -->
+        <form class="setup" action="{% url 'setup' %}" method="post">
+            {% csrf_token %}
+
+            <!-- Setup questions -->
+            <div class="values-container">
+                <div><b>Values</b></div>
+                <div>
+                    <textarea class="textbox"  name="values-setup" placeholder="What things do you value most in life?" required></textarea>
+                </div>
+            </div>
+
+            <div class="goals-container">
+                <div><b>Goals</b></div>
+                <div>
+                    <textarea class="textbox" name="goals-setup" placeholder="What are your short-term and/or long-term goals?" required></textarea>
+                </div>
+            </div>
+
+            <div class="expectations-container">
+                <div><b>Expectations</b></div>
+                <div>
+                    <textarea class="textbox" name="expectations-setup" placeholder="What do you hope to gain from the PTR app?" required></textarea>
+                </div>
+            </div>
+
+            <!-- submit-setup button -->
+            <button type="submit" class="btn btn-primary setup" name="submit-setup-btn">Submit</button>
+        </form>
+    </div>
+
+{% endblock %}

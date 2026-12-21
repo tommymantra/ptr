@@ -1,0 +1,90 @@
+{% extends "ptr/layout.html" %}
+{% load static %}
+
+{% block body %}
+    <!-- create variable so JS can access history url -->
+    <script>
+        const history_url = "{% url 'history' %}";
+    </script>
+
+    <!-- convert Python objects to JSON so JS can access the data-->
+    {{ daily_ptr|json_script:"daily-ptr-data" }}
+    {{ weekly_ptr|json_script:"weekly-ptr-data" }}
+    {{ monthly_ptr|json_script:"monthly-ptr-data" }}
+    {{ yearly_ptr|json_script:"yearly-ptr-data" }}
+
+    <!-- load chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- ptr illustrations -->
+    <img src="{% static 'ptr/images/caveman.png' %}" alt="caveman" class="caveman">
+    <img src="{% static 'ptr/images/businessman.png' %}" alt="businessman" class="businessman">
+
+    <h2 class="history-heading">History</h2>
+    <div class="history-container" data-selected-date="{{ date|date:'Y-m-d' }}">
+        <!-- if any days exist for this user -->
+        {% if user.user_days.exists %}
+
+            <div class="emphasize date-ptr" name="date">{{ date|date:"Y-m-d" }}</div>
+
+            <!-- display custom chart legend, year PTR, & overall PTR above chart -->
+            <div class="chart-header">
+
+                <div class="chart-legend" id="chart-legend" hidden>
+                    <span class="productivity">■ <span class="small-font">Productive</span></span>
+                    <span class="temptation">■ <span class="small-font">Temptation</span></span>
+                </div>
+
+                <div class="ptr-summary">
+                    <div class="selected-year-ptr" id="selected-year-ptr" hidden>
+                        <span class="emphasize small-font" name="date">{{ date|date:"Y" }} PTR</span>
+                        <span class="smallest-font cut-diamond">◇</span>
+                        <span class="productivity small-font" name="productivity">{{ selected_year_productivity }}</span>
+                        <span class="small-font">:</span>
+                        <span class="temptation small-font" name="temptation">{{ selected_year_temptation }}</span>
+                    </div>
+
+                    <div class="overall-ptr" id="overall-ptr" hidden>
+                        <span class="emphasize small-medium-font">Overall PTR</span>
+                        <span class="small-font diamond">❖</span>
+                        <span class="productivity small-medium-font" name="productivity">{{ overall_productivity }}</span>
+                        <span class="small-medium-font">:</span>
+                        <span class="temptation small-medium-font" name="temptation">{{ overall_temptation }}</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="center no-data" hidden>No tracking data available for this period.</p>
+
+            <!-- chart container for chart.js -->
+            <div class="chart-container">
+                <canvas id="history-chart"></canvas>
+            </div>
+
+            <!-- display left & right arrow buttons -->
+            <div class="prev-next-btns">
+                <button type="button" class="btn btn-primary" id="prev-btn"><span>&larr;</span></button>
+                <button type="button" class="btn btn-primary" id="next-btn"><span>&rarr;</span></button>
+            </div>
+
+            <!-- display selected-period buttons -->
+            <span class="selected-period">
+                <button type="button" class="btn btn-primary" id="day-btn">Day</button>
+                <button type="button" class="btn btn-primary" id="week-btn">Week</button>
+                <button type="button" class="btn btn-primary" id="month-btn">Month</button>
+                <button type="button" class="btn btn-primary" id="year-btn">Year</button>
+            </span>
+
+        <!-- else display message -->
+        {% else %}
+            <div class="center">
+                <p class="no-days">
+                    <span class="emphasize no-days-sentence">No days tracked yet.</span>
+                    To track your first day, click the <i>Track</i>
+                    <a class="link" href="{% url 'track' %}"><span class="large-icon">+</span></a> icon.
+                </p>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

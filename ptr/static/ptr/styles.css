@@ -1,0 +1,847 @@
+/* main text */
+.main {
+    font-size: 0.9rem;
+    width: 70%;
+    max-width: 962.5px;
+    margin: 0 auto;
+    line-height: 2;
+}
+
+/* welcome & home page text */
+.welcome-text, .home-text {
+    margin-top: 52.5px;
+}
+
+html {
+    /* scale rem-based elements to match original 175% browser zoom */
+    font-size: 175%;
+
+    /* fallback background layer to prevent white from showing */
+    min-height: 100%;
+    background-color: #527C9E;
+    position: relative;
+}
+
+/* create gradient background layer behind page content */
+html::before {
+
+    /* tell browser to generate the ::before pseudo-element */
+    content: "";
+
+    /* bg remains in place when scrolling */
+    position: fixed;
+
+    /* stretch bg across entire viewport */
+    inset: 0;
+
+    /* gradient direction & colors */
+    background: linear-gradient(
+        135deg,
+        #6488A6,
+        #527C9E 50%,
+        #416987
+    );
+
+    /* places bg element behind page content */
+    z-index: -1;
+}
+
+body {
+    background: transparent;
+    color: white;
+    padding: 17.5px;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* heading aesthetics */
+h2 {
+    text-align: center;
+    margin-top: 35px;
+    margin-bottom: -17.5px;
+    font-weight: 600;
+    letter-spacing: 5.25px;
+}
+
+.home-heading, .track-heading,
+.history-heading, .profile-heading {
+    margin-top: -8.75px;
+}
+
+.profile-heading {
+    margin-bottom: 10.5px;
+}
+
+.track-heading {
+    margin-bottom: 31.5px;
+}
+
+/* center text vertically & horizontally */
+.center {
+    font-size: 0.9rem;
+    margin-top: -61.25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50vh;
+}
+
+/* track section after_tracking aesthetics */
+.after-tracking {
+    margin-top: 87.5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+}
+
+.settings-static-icon {
+    color: black;
+}
+
+/* orange */
+.emphasize {
+    color: #F67F52;
+}
+
+/* blue */
+.productivity {
+    color: #C1DDF2;
+}
+
+/* red */
+.temptation {
+    color: #E88B91;
+}
+
+/* icon size in paragraphs */
+.large-icon {
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.smallest-font {
+    font-size: 0.3rem;
+}
+
+.small-font {
+    font-size: 0.55rem;
+}
+
+.small-medium-font {
+    font-size: 0.6rem;
+}
+
+.medium-font {
+    font-size: 0.8rem;
+}
+
+.large-font {
+    font-size: 2.5rem;
+}
+
+.navbar {
+    margin-top: -43.75px;
+    min-height: 143.5px;
+}
+
+.nav-login .nav-link,
+.nav-register .nav-link {
+    position: relative;
+    top: 17.5px;
+}
+
+/* gap in between nav items */
+.navbar-nav {
+    gap: 52.5px;
+    font-family: Arial, sans-serif;
+}
+
+/* center navigation icons horizontally within navbar */
+.center-nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    align-items: center;
+}
+
+/* push settings to right */
+.right-nav {
+    margin-left: auto;
+    justify-content: flex-end;
+    font-family: Arial, sans-serif;
+}
+
+/* keep logo at intended size */
+.ptr-logo {
+    width: 73.5px;
+    height: auto;
+    flex: 0 0 73.5px;
+    margin-top: 4.375px;
+    margin-left: 7px;
+}
+
+/* illustration aesthetics */
+.productive-man {
+    position: absolute;
+    left: 0;
+    width: 175px;
+    height: auto;
+    flex: 0 0 175px;
+    top: 262.5px;
+    margin-left: 87.5px;
+    opacity: 0.6;
+}
+
+.tempted-man {
+    position: absolute;
+    right: 0;
+    width: 122.5px;
+    height: auto;
+    flex: 0 0 122.5px;
+    top: 262.5px;
+    margin-right: 113.75px;
+    opacity: 0.5;
+}
+
+.bee-quill {
+    position: absolute;
+    left: 0;
+    width: 157.5px;
+    height: auto;
+    flex: 0 0 157.5px;
+    top: 288.75px;
+    margin-left: 52.5px;
+    opacity: 0.5;
+}
+
+.flying-scroll {
+    position: absolute;
+    right: 0;
+    width: 175px;
+    height: auto;
+    flex: 0 0 175px;
+    top: 332.5px;
+    margin-right: 52.5px;
+    opacity: 0.5;
+}
+
+.moons {
+    position: absolute;
+    width: 38.5px;
+    height: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 210px;
+    opacity: 0.5;
+}
+
+.caveman {
+    position: absolute;
+    left: 0;
+    width: 175px;
+    height: auto;
+    flex: 0 0 175px;
+    top: 262.5px;
+    margin-left: 87.5px;
+    margin-top: 87.5px;
+    opacity: 0.65;
+}
+
+.businessman {
+    position: absolute;
+    right: 0;
+    width: 122.5px;
+    height: auto;
+    flex: 0 0 122.5px;
+    top: 262.5px;
+    margin-right: 122.5px;
+    margin-top: 61.25px;
+    opacity: 0.6;
+}
+
+/* settings icon aesthetics */
+.settings {
+    font-size: 1.4rem;
+    color: black;
+}
+.settings:hover {
+   color: #353535;
+}
+
+/* remove settings dropdown arrow */
+.dropdown-toggle::after {
+    display: none;
+}
+
+/* settings dropdown menu aesthetics */
+.dropdown-menu {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    transform: translateY(-35px);
+}
+
+/* settings dropdown items aesthetics */
+.dropdown-item {
+    color: #EF6A3C;
+    font-size: 0.8rem;
+    padding: 8.75px 17.5px;
+}
+.dropdown-item:hover {
+    background-color: transparent;
+    color: #F67F52;
+}
+
+/* link aesthetics */
+.link {
+    color: #F67F52;
+    text-decoration: none
+}
+.link:hover {
+    color: #EF6A3C;
+    text-decoration: underline;
+}
+
+/* button aesthetics */
+.btn-primary {
+    background-color: #F67F52;
+    border: none;
+}
+.btn-primary:hover {
+    background-color: #EF6A3C;
+    border: none;
+}
+
+.btn-primary.selected {
+    background-color: #EF6A3C;
+}
+
+.prev-next-btns, .selected-period {
+    display: flex;
+}
+
+.prev-next-btns {
+    gap: 17.5px;
+    width: fit-content;
+    margin-top: 17.5px;
+}
+
+.selected-period {
+    gap: 26.25px;
+    width: fit-content;
+}
+
+.selected-period button {
+    width: 96.25px;
+}
+
+.selected-period button, .prev-next-btns button {
+    padding: 3.5px 10.5px;
+    font-size: 22.75px;
+}
+
+/* centered history-container items */
+.history-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26.25px;
+    position: relative;
+}
+
+/* diamond icon on history page */
+.diamond {
+    position: relative;
+    top: -1.75px;
+}
+
+.cut-diamond {
+    position: relative;
+    top: -3.5px;
+}
+
+.login, .register, .setup,
+.edit-profile, .cancel-edit  {
+    margin-top: 8.75px;
+    margin-bottom: 8.75px;
+}
+
+/* move edit-profile textarea upwards */
+.edit-mode textarea.textbox {
+    padding-top: 0px;
+}
+
+/* adjust save button position without moving textboxes */
+.save-profile input[type="submit"] {
+    margin-top: 8.75px;
+    margin-bottom: 8.75px;
+}
+
+/* login & register container aesthetics */
+.login-container, .register-container,
+.login-error, .register-error {
+    margin: 70px auto 0;
+    width: 80%;
+}
+
+.login-error, .register-error {
+    margin-bottom: -43.75px;
+    margin-top: 26.25px;
+}
+
+/* date container aesthetics */
+.ptr-display {
+    display: flex;
+    align-items: center;
+    margin: -26.25px;
+}
+
+.date-ptr {
+    margin-top: 26.25px;
+    margin-bottom: -35px;
+}
+
+/* reserve space for chart area when no tracking data is available */
+.no-data {
+    height: 512.75px;
+}
+
+/* no-days error message */
+.no-days {
+    margin-top: 105px;
+}
+
+.no-days-sentence {
+    display: block;
+    text-align: center;
+    margin-bottom: 1.75px;
+    margin-top: 17.5px;
+}
+
+/* chart size */
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 1050px;
+    min-width: 0;
+    height: 490px;
+    margin: -26.25px;
+}
+
+/* chart-legend, year-ptr, & overall-ptr aesthetics*/
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1050px;
+}
+
+.overall-ptr {
+    margin: 0;
+}
+
+/* vertically stack & right-align year-ptr & overall-ptr */
+.ptr-summary {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5.25px;
+}
+
+/* position year-ptr above overall-ptr */
+.selected-year-ptr {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    margin-bottom: -8.75px;
+}
+
+/* fade selected-year-ptr elements */
+.selected-year-ptr .emphasize,
+.selected-year-ptr .productivity,
+.selected-year-ptr .temptation,
+.selected-year-ptr .cut-diamond {
+    opacity: 0.95;
+}
+
+/* centered nav items aesthetics */
+.tab {
+    color: #F67F52;
+    font-size: 1.6rem;
+}
+.tab:hover {
+    color: #D9572F;
+}
+
+/* textbox styling */
+.textbox {
+    border: 0.875px solid #C19A49;
+    background-color: white;
+    color: black;
+    width: 100%;
+    height: auto;
+    min-height: 91.875px;
+    overflow-wrap: anywhere;
+}
+
+/* track entries error spacing */
+.no-entries, .over-24, .already-tracked {
+    margin-bottom: 17.5px;
+}
+
+/* space between elements */
+.track-container .add-entry-form  {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8.75px;
+    margin-bottom: 8.75px;
+}
+
+/* standardize checkbox appearance */
+#rather-not-say {
+    width: 20px;
+    height: 20px;
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: white;
+    border: 2px solid #527C9E;
+    border-radius: 3px;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+label[for="rather-not-say"] {
+    vertical-align: middle;
+}
+
+/* checkbox selected state */
+#rather-not-say:checked {
+    background-color: #527C9E;
+    box-shadow: inset 0 0 0 4px white;
+}
+
+/* width of hours & minutes input fields */
+#hours,
+#minutes {
+    width: 58px !important;
+}
+
+/* standardize radio button appearance */
+#p-category,
+#t-category {
+    width: 20px;
+    height: 20px;
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: white;
+    border: 2px solid #527C9E;
+    border-radius: 50%;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+/* radio button selected state */
+#p-category:checked,
+#t-category:checked {
+    background-color: #527C9E;
+    border: 4px solid white;
+    box-shadow: 0 0 0 2px #527C9E;
+}
+
+.profile-container .textbox, .setup-container .textbox {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8.75px;
+    margin-bottom: 17.5px;
+    padding-left: 3.5px;
+}
+
+/* separate add-entry & entry-list containers */
+.track-container {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+}
+
+/* maintain equal-width columns regardless of entry-list visibility */
+.add-entry-container, .entry-list, .add-first-entry {
+    flex: 0 0 40%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 35px;
+}
+
+.add-entry-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* prevent hidden entry-list from affecting track layout */
+.entry-list[hidden] {
+    display: none;
+}
+
+/* untracked-form alignment & spacing */
+.untracked-form {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+}
+
+.untracked-form button {
+    align-self: center;
+}
+
+/* individual entry containers & buttons aesthetics */
+.entry-list ol p {
+    font-size: 26.25px;
+    margin-bottom: 19.25px;
+}
+
+.entry-list .entry-item-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8.75px;
+    margin-bottom: 8.75px;
+}
+
+/* pending-entry edit controls */
+.entry-item-text .rns-input {
+    width: 20px;
+    height: 20px;
+    margin-right: 4px;
+}
+
+.entry-item-text .hours-input,
+.entry-item-text .minutes-input {
+    width: 58px !important;
+}
+
+.entry-item-text .rns-input + label {
+    vertical-align: middle;
+}
+
+.entry-item-text .category-input {
+    font-family: Arial, sans-serif;
+    font-size: 26px;
+    margin-right: 6px;
+    background-color: white;
+    border: 1px solid #767676;
+    border-radius: 3px;
+}
+
+.entry-btns {
+    display: flex;
+    gap: 17.5px;
+}
+
+.entry-btn {
+    background-color: #F67F52;
+    padding: 5.25px 14px;
+    font-size: 21px;
+    border: none;
+    border-radius: 8.75px;
+}
+
+.entry-btn:hover {
+    background-color: #EF6A3C;
+    border: none;
+}
+
+/* setup, profile, & add-entry fields */
+.values-container, .goals-container,
+.expectations-container, .add-entry-btn {
+    margin-bottom: 8.75px;
+}
+
+/* log in, log out, register aesthetics */
+.account {
+    font-family: 'Arial', serif;
+    color: #E2E5E7;
+    margin-bottom: 26.25px;
+}
+
+/* login & register fields */
+.form-group {
+    margin-bottom: 17.5px;
+}
+
+/* dynamically adjust layout for shorter screens */
+@media (max-height: 788px) {
+
+    .home-heading, .track-heading,
+    .history-heading {
+        margin-bottom: -26.25px;
+        margin-top: -35px;
+    }
+
+    .profile-heading {
+        margin-bottom: -35px;
+        margin-top: -35px;
+    }
+
+    .home-heading, .track-heading,
+    .history-heading, .profile-heading,
+    .welcome-heading, .login-heading,
+    .register-heading {
+        font-size: 43.75px;
+    }
+
+    .track-container {
+        margin-top: 26.25px;
+    }
+
+    .register-container {
+        margin-top: 52.5px;
+    }
+
+    .history-container {
+        gap: 21px;
+    }
+
+    .chart-container {
+        height: 332.5px;
+        max-width: 787.5px;
+    }
+
+    .chart-header {
+        max-width: 770px;
+        margin-bottom: -1.75px;
+    }
+
+    .no-data {
+        height: 355.25px;
+    }
+
+    .date-ptr {
+        font-size: 0.8rem;
+        margin-bottom: -43.75px;
+    }
+
+    .welcome-text, .home-text {
+        font-size: 0.85rem;
+    }
+
+    .prev-next-btns {
+        margin-bottom: -3.5px;
+        margin-top: 12.25px;
+    }
+
+    .values-container, .goals-container,
+    .expectations-container {
+        margin-bottom: -10.5px;
+    }
+
+    .save-profile input[type="submit"], .edit-profile {
+        margin-top: -1.75px;
+        margin-bottom: 0px;
+    }
+
+    .cancel-edit {
+        margin-top: 3.5px;
+    }
+
+    .save-profile input[type="submit"], .edit-profile, .cancel-edit {
+        font-size: 0.85rem;
+    }
+
+    .dropdown-profile {
+        margin-top: -10.5px;
+        margin-bottom: -8.75px;
+    }
+
+    .ptr-logo {
+        width: 66.5px;
+        flex: 0 0 66.5px;
+    }
+
+    .productive-man {
+        width: 157.5px;
+        flex: 0 0 157.5px;
+        margin-left: 17.5px;
+        margin-top: -26.25px;
+    }
+
+    .tempted-man {
+        width: 105px;
+        flex: 0 0 105px;
+        margin-right: 35px;
+        margin-top: -26.25px;
+    }
+
+    .bee-quill {
+        width: 122.5px;
+        flex: 0 0 122.5px;
+        margin-left: 35px;
+        margin-top: -17.5px;
+    }
+
+    .flying-scroll {
+        width: 140px;
+        flex: 0 0 140px;
+        margin-right: 35px;
+        margin-top: -17.5px;
+    }
+
+    .caveman {
+        width: 148.75px;
+        flex: 0 0 148.75px;
+        margin-top: 26.25px;
+        margin-left: 70px;
+    }
+
+    .businessman {
+        width: 103.25px;
+        flex: 0 0 103.25px;
+        margin-top: 10.5px;
+        margin-right: 70px;
+    }
+}
+
+/* hide illustrations if viewport width is 1421px or less,
+    or if width is 1422–1547px and height is 789px or greater. */
+@media (max-width: 1421px),
+       (min-width: 1422px) and (max-width: 1547px) and (min-height: 789px) {
+
+    .productive-man, .tempted-man,
+    .bee-quill, .flying-scroll,
+    .caveman, .businessman {
+        display: none;
+    }
+}
+
+/* hide moons if viewport width is 1224px or less */
+@media (max-width: 1224px) {
+
+    .moons {
+        display: none;
+    }
+}
+
+/* dynamically update message's spacing & font-size */
+@media (max-width: 1031px) {
+
+    .track-container {
+        gap: 35px;
+    }
+
+    .add-first-entry {
+        font-size: 24.5px;
+    }
+}
+
+/* remove Safari/WebKit blue focus outline on settings dropdown */
+#dropdownSettingsButton:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}

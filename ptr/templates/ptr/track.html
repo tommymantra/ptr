@@ -1,0 +1,141 @@
+{% extends "ptr/layout.html" %}
+{% load static %}
+
+{% block body %}
+
+    <!-- ptr illustrations -->
+    <img src="{% static 'ptr/images/flying_scroll.png' %}" alt="flying scroll" class="flying-scroll">
+    <img src="{% static 'ptr/images/bee_quill.png' %}" alt="bee quill" class="bee-quill">
+
+    <h2 class="track-heading">Track</h2>
+
+    <!-- create variable so JS can access track url -->
+    <script>
+        const track_url = "{% url 'track' %}";
+    </script>
+
+    <!-- after user clicks 'Track' button -->
+    {% if after_tracking %}
+
+        <!-- if error, display message -->
+        {% if error %}
+            <p>{{ error }}</p>
+
+        <!-- else display date, PTR, & text -->
+        {% else %}
+            <div class="after-tracking">
+                <div class="emphasize" name="date">{{ date|date:'Y-m-d' }}</div>
+                <div class="ptr-display large-font">
+                    <span class="daily-ptr">
+                        <span class="productivity" name="productivity">{{ productivity }}</span>
+                        :
+                        <span class="temptation" name="temptation">{{ temptation }}</span>
+                    </span>
+                </div>
+                <p>
+                    Visit the <i>History</i> <a class="link" href="{% url 'history' %}"><span class="large-icon">◷</span></a>
+                    tab to view your <span class="emphasize">PTR</span> history and trends.
+                </p>
+            </div>
+        {% endif %}
+
+    <!-- before user clicks 'Track' button -->
+    {% else %}
+        <!-- display moons illustration-->
+        <img src="{% static 'ptr/images/moons.png' %}" alt="moons" class="moons">
+
+        <!-- add data attributes to track-container for JS to access current date & user ID -->
+        <div class="track-container" data-current-date="{{ date|date:'Y-m-d' }}" data-user-id="{{ request.user.id }}">
+            <div class="add-entry-container">
+                <div class="add-entry-content">
+                    <!-- form for adding entries to a temporary list -->
+                    <form class="add-entry-form">
+                        {% csrf_token %}
+
+                        <!-- Add entry form -->
+                        <div class="activity-options">
+                            <div>
+                                <textarea rows="1" class="add-activity textbox-small" name="add-activity" placeholder="Activity" maxlength="40"></textarea>
+                            </div>
+
+                            <div>
+                                <input type="checkbox" id="rather-not-say" name="rather-not-say" value="true">
+                                <label for="rather-not-say">Rather Not Say</label>
+                            </div>
+                        </div>
+                        <div class="add-duration">
+                            <label for="hours">Hours:</label>
+                            <input type="number" id="hours" name="add-hours" min="0" max="24" step="1" value="0" required>
+                            <label for="minutes">Minutes:</label>
+                            <input type="number" id="minutes" name="add-minutes" min="0" max="45" step="15" value="0" required>
+                        </div>
+                        <div>
+                            <label for="p-category">P:</label>
+                            <input type="radio" id="p-category" name="add-category" value="P">
+                        </div>
+                        <div>
+                            <label for="t-category">T:</label>
+                            <input type="radio" id="t-category" name="add-category" value="T">
+                        </div>
+
+                        <!-- display add-entry-btn to add entry to list -->
+                        <button type="button" class="btn btn-primary add-entry-btn" name="add-entry-btn">Add Entry</button>
+                    </form>
+
+                    <!-- dynamically display track error -->
+                    <div class="track-error">
+                        <div class="no-entries" hidden>There are no entries to track.</div>
+                        <div class="over-24" hidden>Total tracked time<br> cannot exceed 24 hours.</div>
+                        <div class="already-tracked" hidden>This date has already been tracked.</div>
+                    </div>
+
+                    <!-- send form data to 'track' url upon submission -->
+                    <form class="track-entries-form" action="{% url 'track' %}" method="post">
+                        {% csrf_token %}
+
+                        <!-- hidden input field to pass localStorage entries to Django -->
+                        <input type="hidden" name="entries-data">
+
+                        <!-- display track-entries btn to submit all day's entries -->
+                        <input class="btn btn-primary track-entries-btn" name="track-entries-btn" type="submit" value="Track">
+                    </form>
+                </div>
+            </div>
+
+            <!-- dynamically display pending entries, entry_list visible after add-entry-btn clicked -->
+            <div class="entry-list" hidden>
+                <ol></ol>
+            </div>
+
+            <div class="add-first-entry" hidden>
+                Add your first entry for this day.
+            </div>
+
+        </div>
+    {% endif %}
+
+    <!-- form to pop up if pending entries are left from a previous date -->
+    <dialog class="untracked-dialog">
+        <form class="untracked-form">
+            <p>You have untracked entries from <span class="untracked-date"></span>.<br> What would you like to do?</p>
+
+            <div class="untracked-option">
+                <input type="radio" id="finish-untracked" name="untracked-option" value="finish" required>
+                <label for="finish-untracked">Finish Tracking</label>
+            </div>
+
+            <div class="untracked-option">
+                <input type="radio" id="track-untracked" name="untracked-option" value="track" required>
+                <label for="track-untracked">Track Entries</label>
+            </div>
+
+            <div class="untracked-option">
+                <input type="radio" id="discard-start-today" name="untracked-option" value="discard" required>
+                <label for="discard-start-today">Discard & Start Today</label>
+            </div>
+
+            <button class="btn btn-primary dialog" type="submit">Submit</button>
+        </form>
+    </dialog>
+
+{% endblock %}

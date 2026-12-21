@@ -1,0 +1,70 @@
+{% extends "ptr/layout.html" %}
+
+{% block body %}
+    <!-- if profile not found, display error message -->
+    {% if message %}
+        <div>{{ message }}</div>
+
+    <!-- else display profile -->
+    {% else %}
+        <h2 class="profile-heading">Profile</h2>
+
+        {% if edit_mode %}
+            <!-- EDIT profile mode -->
+            <div class="edit-mode">
+                <div class="profile-container">
+                    <!-- send form data to 'edit_profile' url upon submission -->
+                    <form class="save-profile" action="{% url 'edit_profile' user.username%}" method="post">
+                        {% csrf_token %}
+
+                        <!-- display user's prewritten answers as editable text -->
+                        <div class="values-container">
+                            <b>Values</b>
+                            <textarea class="textbox" name="values-edit">{{ user_profile.values }}</textarea>
+                        </div>
+                        <div class="goals-container">
+                            <b>Goals</b>
+                            <textarea class="textbox" name="goals-edit">{{ user_profile.goals }}</textarea>
+                        </div>
+                        <div class="expectations-container">
+                            <b>Expectations</b>
+                            <textarea class="textbox" name="expectations-edit">{{ user_profile.expectations }}</textarea>
+                        </div>
+
+                        <!-- save-edit button -->
+                        <input class="btn btn-primary save-profile" name="save-profile-btn" type="submit" value="Save">
+                    </form>
+
+                    <!-- cancel-edit button -->
+                    <a href="{% url 'profile' user.username %}" class="btn btn-primary cancel-edit" name="cancel-edit-profile">Cancel</a>
+                </div>
+            </div>
+
+        {% else %}
+            <!-- VIEW profile mode -->
+            <div class="view-mode">
+                <div class="profile-container">
+
+                    <!-- Profile data sent from Setup -->
+                    <div class="values-container">
+                        <b>Values</b>
+                        <div class="textbox" name="values-view">{{ user_profile.values }}</div>
+                    </div>
+                    <div class="goals-container">
+                        <b>Goals</b>
+                        <div class="textbox" name="goals-view">{{ user_profile.goals }}</div>
+                    </div>
+                    <div class="expectations-container">
+                        <b>Expectations</b>
+                        <div class="textbox" name="expectations-view">{{ user_profile.expectations }}</div>
+                    </div>
+
+                    <!-- display edit button -->
+                    <a href="{% url 'edit_profile' user.username %}" class="btn btn-primary edit-profile" name="edit-profile-btn">Edit</a>
+                </div>
+            </div>
+
+        {% endif %}
+
+    {% endif %}
+{% endblock %}

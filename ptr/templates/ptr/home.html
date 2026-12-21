@@ -1,0 +1,28 @@
+{% extends "ptr/layout.html" %}
+{% load static %}
+
+{% block body %}
+    <div class="main">
+
+        <!-- ptr illustrations -->
+        <img src="{% static 'ptr/images/productive_man.png' %}" alt="productive man" class="productive-man">
+        <img src="{% static 'ptr/images/tempted_man.png' %}" alt="tempted man" class="tempted-man">
+
+        <h2 class="home-heading">Home</h2>
+        <p class="home-text">
+            Greetings <span class="emphasize">{{ user.username }}</span>, this is the official <span class="emphasize">PTR</span> <i>Home</i>
+            <a class="link" href="{% url 'home' %}"><span class="large-icon">⌂</span></a> page.
+            In the <i>Track</i> <a class="link" href="{% url 'track' %}"><span class="large-icon">+</span></a> section of the app, you can choose to
+            log activities as either <span class="productivity">P</span><span class="small-font"> (Productive)</span> or
+            <span class="temptation">T</span><span class="small-font"> (Temptation)</span>, along with an estimate of how much time you spent on each activity.
+            You can view graphical representations of your entries in the <i>History</i>
+            <a class="link" href="{% url 'history' %}"><span class="large-icon">◷</span></a> tab,
+            which can help you notice patterns over time, such as what habits, if any, you'd like to break,
+            what things you wish to dedicate more time towards, or which times/days you tend to be more or less productive.
+            Lastly, clicking the <i>Settings</i> <span class="large-icon settings-static-icon">⛭</span></a> icon in the top-right corner of your screen allows you to
+            view/update your profile or log out.
+            Remember, <span class="emphasize">PTR</span> runs on a self-reporting system, so the more accurate and honest your entries are,
+            the more you will benefit from the app, and vice versa. Happy tracking!
+        </p>
+    <div/>
+{% endblock %}

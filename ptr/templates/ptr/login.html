@@ -1,0 +1,30 @@
+{% extends "ptr/layout.html" %}
+
+{% block body %}
+
+    <h2 class="login-heading">Login</h2>
+
+    {% if message %}
+        <div class="login-error">{{ message }}</div>
+    {% endif %}
+
+    <div class="login-container">
+        <form action="{% url 'login' %}" method="post" autocomplete="off">
+            {% csrf_token %}
+
+            <!-- preserve previously entered username if login fails -->
+            <div class="form-group">
+                <input autofocus class="form-control" type="text" name="username"
+                    value="{{ username|default:'' }}" placeholder="Username" autocomplete="username">
+            </div>
+
+            <div class="form-group">
+                <input class="form-control" type="password" name="password" placeholder="Password" autocomplete="current-password">
+            </div>
+            <input class="btn btn-primary login" type="submit" value="Login">
+        </form>
+
+        Don't have a PTR account? <a class="link" href="{% url 'register' %}">Register here.</a>
+    </div>
+
+{% endblock %}

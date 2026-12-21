@@ -1,0 +1,108 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>{% block title %}P T R{% endblock %}</title>
+
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+              rel="stylesheet"
+              integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+              crossorigin="anonymous">
+
+        <!-- custom CSS -->
+        <link href="{% static 'ptr/styles.css' %}" rel="stylesheet">
+
+        <!-- make each page mobile responsive -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    </head>
+
+    <body>
+
+        <!-- navbar layout & horizontal spacing -->
+        <nav class="navbar navbar-expand navbar-light px-3">
+
+            {% if user.is_authenticated %}
+
+                <!-- ptr logo w/ link to home page -->
+                <a href="{% url 'home' %}">
+                    <img src="{% static 'ptr/images/ptr_logo.png' %}" alt="PTR logo" class="ptr-logo">
+                </a>
+
+                <!-- center nav items -->
+                <ul class="navbar-nav center-nav">
+                    <li class="nav-item">
+                        <a class="nav-link tab" href="{% url 'home' %}">⌂</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link tab" href="{% url 'track' %}">+</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link tab" href="{% url 'history' %}">◷</a>
+                    </li>
+                </ul>
+
+                <!-- settings Bootstrap dropdown -->
+                <ul class="navbar-nav right-nav">
+                    <li class="nav-link dropdown">
+                        <button class="nav-link dropdown-toggle" type="button"
+                                id="dropdownSettingsButton"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                            <span class="settings">⛭</span>
+                        </button>
+
+                        <!-- settings nav items -->
+                        <ul class="dropdown-menu" aria-labelledby="dropdownSettingsButton">
+                            <li><a class="dropdown-item dropdown-profile" href="{% url 'profile' user.username %}">Profile</a></li>
+                            <li><a class="dropdown-item dropdown-logout" href="{% url 'logout' %}">Log Out</a></li>
+                        </ul>
+                    </li>
+                </ul>
+
+            {% else %}
+
+                <!-- ptr logo w/ link to welcome page -->
+                <a href="{% url 'index' %}">
+                    <img src="{% static 'ptr/images/ptr_logo.png' %}" alt="PTR logo" class="ptr-logo">
+                </a>
+
+                <!-- log in & register navbar -->
+                <ul class="navbar-nav right-nav">
+                    <li class="nav-item nav-login">
+                        <a class="nav-link account" href="{% url 'login' %}">Log In</a>
+                    </li>
+                    <li class="nav-item nav-register">
+                        <a class="nav-link account" href="{% url 'register' %}">Register</a>
+                    </li>
+                </ul>
+
+            {% endif %}
+
+        </nav>
+
+        <div class="body">
+            {% block body %}
+            {% endblock %}
+        </div>
+
+         <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+        <!-- retrieve url for set_timezone view from Django -->
+        <script>
+            const set_timezone_url = "{% url 'set_timezone' %}";
+        </script>
+
+        <!-- CSRF token for JS POST requests -->
+        <form id="csrf-form">
+            {% csrf_token %}
+        </form>
+
+        <!-- custom JS -->
+        <script src="{% static 'ptr/ptr.js' %}"></script>
+
+    </body>
+</html>
