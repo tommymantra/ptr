@@ -206,13 +206,13 @@ PTR was developed using Python, Django, JavaScript, HTML, and CSS. Developers ca
 
 ## Project Structure
 
-The main application code is located inside the `capstone` directory.
+The project is organized into two main Django applications: `final_project`, which contains the project configuration, and `ptr`, which contains the main application code.
 
 ```text
-capstone/
+ptr/
 ├── final_project/
 │   ├── settings.py
-│   ├── urls.py
+│   └── urls.py
 ├── ptr/
 │   ├── migrations/
 │   ├── static/
@@ -239,8 +239,8 @@ capstone/
 │   └── views.py
 ├── manage.py
 ├── README.md
-└── requirements.txt
-```
+├── requirements.txt
+└── starter_db.sqlite3
 
 - **`settings.py`** – Contains the main Django project configuration, including installed applications, middleware, database settings, templates, authentication, and static files.
 
