@@ -144,11 +144,7 @@ PTR was developed using Python, Django, JavaScript, HTML, and CSS. Developers ca
 
 1. **Clone the repository or download the source code.**
 
-2. **Navigate to the `capstone` directory**, which contains `manage.py` and `requirements.txt`.
-
-   ```bash
-   cd capstone
-   ```
+2. **Navigate to the Project Directory:** Open a terminal and navigate to the downloaded project directory, which contains `manage.py` and `requirements.txt`.
 
 3. **Create a virtual environment.**
 
