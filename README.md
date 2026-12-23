@@ -234,6 +234,7 @@ ptr/
 │   ├── admin.py
 │   ├── middleware.py
 │   ├── models.py
+│   ├── tests.py
 │   ├── urls.py
 │   ├── utils.py
 │   └── views.py
@@ -277,6 +278,8 @@ ptr/
 - **`middleware.py`** – Defines the custom `UserTimezoneMiddleware`, which retrieves and activates the user's stored time zone for each request. If no valid time zone is available, Django's default time zone (UTC) is used.
 
 - **`models.py`** – Defines the application's four database models: `User`, `Profile`, `Day`, and `Entry`. It also includes field validation, database constraints, string representations, and an `Entry.serialize()` method for preparing activity records for JSON responses.
+
+- **`tests.py`** – Contains automated tests for PTR's functionality, including productivity calculations, entry creation, data validation, user data separation, and login protection.
 
 - **`ptr/urls.py`** – Defines the application's URL patterns, connecting incoming requests to their corresponding view functions in `views.py`.
 
