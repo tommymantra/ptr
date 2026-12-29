@@ -242,6 +242,7 @@ ptr/
 ├── README.md
 ├── requirements.txt
 └── starter_db.sqlite3
+```
 
 - **`settings.py`** – Contains the main Django project configuration, including installed applications, middleware, database settings, templates, authentication, and static files.
 
